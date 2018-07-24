@@ -13,3 +13,5 @@
   - [Calculating the Zeta distribution]()
   - [Optimizing your ha-store settings]()
 - [**Samples**]()
+- [**References**]()
+  - [Micro-caching white paper]()
