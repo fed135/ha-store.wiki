@@ -13,7 +13,7 @@
   - [Calculating the Zeta distribution]()
   - [Optimizing your ha-store settings]()
 - [**Samples**](#samples)
-  - [Express+Mongo](#express+mongo)
+  - [Express+Mongo](#expressmongo)
 - [**References**]()
   - [Micro-caching white paper]()
 
