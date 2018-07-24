@@ -24,6 +24,4 @@
 
 ### Express+mongo
 
-Includes all of the ha-store features (retry, circuit-breaker, batching, coalescing, caching) in this very classical Express+Mongo application
-
-[Gist](https://gist.github.com/fed135/01fc38761b0ebc5b28194c5632fa914f)
+Includes all of the ha-store features (retry, circuit-breaker, batching, coalescing, caching) in this very classical Express+Mongo application: [Gist](https://gist.github.com/fed135/01fc38761b0ebc5b28194c5632fa914f)
