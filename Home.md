@@ -1,0 +1,15 @@
+## Table of contents
+
+- [**Introduction**]()
+  - [What is ha-store]()
+  - [The competition]()
+- [**Concepts**]()
+  - [Coalescing]()
+  - [Batching]()
+  - [Retrying]()
+  - [Circuit-breaking]()
+  - [Micro-caching]()
+- [**The formulas**]()
+  - [Calculating the Zeta distribution]()
+  - [Optimizing your ha-store settings]()
+- [**Samples**]()
