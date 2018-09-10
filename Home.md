@@ -44,6 +44,26 @@ Facebook's [dataloader](https://github.com/facebook/dataloader) is a close compe
 
 ## Concepts
 
+Here'S a schema showing an application accepting requests and forwarding them to various services. Here are some optimization patterns HA-store implements to make that flow more efficient.
+
+### Coalescing
+
+Coalescing is an optimization strategy that consists in detecting duplicated requests and picking up transit handles. In the case of ha-store, this consists in detecting if a data-source request is sent for a given entity, and in such cases, returns the Promise handle of the original request instead of creating a new one.
+
+### Batching
+
+Batching is a blocking protocol. It involves adding a buffer of a given duration for incoming requests. This buffer allows the application to better understand an bundle requests. HA-store implements this with a tick value, that controls the amount of time between batches to a specific data-source. Another option, `max` controls the maximum allowed number of distinct records in a batch.
+
+### Retrying
+
+When combating frail network or glitches, the ability to retry queries can be a powerful tool. Under HA-store, it also acts as a trigger system for the circuit breaker. 
+
+### Circuit-breaking
+
+This system has many functions. Circuit breaking is a system that detects data-source problems and prevents requests from being made to a degraded system. It acts as a safeguard for that system, to allow to restart... 
+
+### Micro-caching
+
 ---
 
 ## Formulas
