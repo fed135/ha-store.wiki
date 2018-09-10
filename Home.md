@@ -102,8 +102,21 @@ The configuration requires:
 > The number of interpolation points inside the growth curve.
 
 
-The main component is finding the base value. For this, 
 
+The main component is finding the base value, based on the optimal setting and while respecting a memory budget:
+For the optimal base (B) setting, take The N most common requests from a given zeta distribution Z for traffic over a minute. This should cover a desired percentage of total requests.
+
+The value of the last entry from that list, Z[N] will become your B value when this formula is applied:
+
+̀ B = ( 60 / Z[N] ) * 1.2`
+
+To calculate memory allocation (M) in Kb for a minute, given the serialized size S in Kb of en entity E and the permutation pool P :
+
+`M = ( S * N ) + ( P * 256kb ) + ( ( Z - N ) * S)`
+
+(Work in progress)
+
+ 
 ---
 
 ## Samples
