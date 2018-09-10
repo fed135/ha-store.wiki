@@ -4,14 +4,14 @@
   - [What is ha-store](#what-is-ha-store)
   - [The competition](#the-competition)
 - [**Concepts**](#concepts)
-  - [Coalescing]()
-  - [Batching]()
-  - [Retrying]()
-  - [Circuit-breaking]()
-  - [Micro-caching]()
+  - [Coalescing](#coalescing)
+  - [Batching](#batching)
+  - [Retrying](#retrying)
+  - [Circuit-breaking](#circuit-breaking)
+  - [Micro-caching](#micro-caching)
 - [**Formulas**](#formulas)
-  - [Calculating the Zeta distribution]()
-  - [Optimizing ha-store settings]()
+  - [Calculating the Zeta distribution](#calculating-the-zeta-distribution)
+  - [Optimizing ha-store settings](#optimizing-ha-store-settings)
 - [**Samples**](#samples)
   - [Express+Mongo](#expressmongo)
 - [**References**](#references)
@@ -60,13 +60,19 @@ When combating frail network or glitches, the ability to retry queries can be a 
 
 ### Circuit-breaking
 
-This system has many functions. Circuit breaking is a system that detects data-source problems and prevents requests from being made to a degraded system. It acts as a safeguard for that system, to allow to restart... 
+Circuit breaking has many functions, it's main attribute is to detect data-source problems and prevent requests from being made to a degradated system. It acts as a safeguard for that system, allowing it to get back up unburdened by traffic, all the while speeding up the implementing application since it skips the costly operations of querying that data-source. 
 
 ### Micro-caching
+
+Entity caching via Redis or memcache is a common solution to speed up applications that communicate to data-sources. Unfortunately, only a subset of the data is considered "hot" and queried often, the rest occupies space and, in the event that the information is not in the cache, a call is still required to the data-source. Not to mention the extra infrastructure concerns like cost, maintenance, etc. Micro-caching in HA-store works out of the box as a smart in-memory cache that targets high-demand records (See Zeta distribution). The base value for this cache usually ranges from a few Milliseconds to a few Seconds. With each request for a given entity, it's TTL grows up to a certain limit.
 
 ---
 
 ## Formulas
+
+### Calculating the Zeta distribution
+
+### Optimizing ha-store settings
 
 ---
 
