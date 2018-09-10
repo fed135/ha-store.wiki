@@ -108,7 +108,7 @@ For the optimal base (B) setting, take The N most common requests from a given z
 
 The value of the last entry from that list, Z[N] will become your B value when this formula is applied:
 
-̀ B = ( 60 / Z[N] ) * 1.2`
+`B = ( 60 / Z[N] ) * 1.2`
 
 To calculate memory allocation (M) in Kb for a minute, given the serialized size S in Kb of en entity E and the permutation pool P :
 
