@@ -50,17 +50,25 @@ Here'S a schema showing an application accepting requests and forwarding them to
 
 Coalescing is an optimization strategy that consists in detecting duplicated requests and picking up transit handles. In the case of ha-store, this consists in detecting if a data-source request is sent for a given entity, and in such cases, returns the Promise handle of the original request instead of creating a new one.
 
+![Coalescence](http://i231.photobucket.com/albums/ee109/FeD135/coalescence.png)
+
 ### Batching
 
 Batching is a blocking protocol. It involves adding a buffer of a given duration for incoming requests. This buffer allows the application to better understand an bundle requests. HA-store implements this with a tick value, that controls the amount of time between batches to a specific data-source. Another option, `max` controls the maximum allowed number of distinct records in a batch.
 
+![Batching](http://i231.photobucket.com/albums/ee109/FeD135/batching.png)
+
 ### Retrying
 
-When combating frail network or glitches, the ability to retry queries can be a powerful tool. Under HA-store, it also acts as a trigger system for the circuit breaker. 
+When combating frail network or glitches, the ability to retry queries can be a powerful tool. Under HA-store, it also acts as a trigger system for the circuit breaker.
+
+![Retrying](http://i231.photobucket.com/albums/ee109/FeD135/retry.png)
 
 ### Circuit-breaking
 
 Circuit breaking has many functions, it's main attribute is to detect data-source problems and prevent requests from being made to a degradated system. It acts as a safeguard for that system, allowing it to get back up unburdened by traffic, all the while speeding up the implementing application since it skips the costly operations of querying that data-source. 
+
+![Circuit-Breaking](http://i231.photobucket.com/albums/ee109/FeD135/circuitbreaker.png)
 
 ### Micro-caching
 
