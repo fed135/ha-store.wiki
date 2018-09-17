@@ -74,6 +74,8 @@ Circuit breaking has many functions, it's main attribute is to detect data-sourc
 
 Entity caching via Redis or memcache is a common solution to speed up applications that communicate to data-sources. Unfortunately, only a subset of the data is considered "hot" and queried often, the rest occupies space and, in the event that the information is not in the cache, a call is still required to the data-source. Not to mention the extra infrastructure concerns like cost, maintenance, etc. Micro-caching in HA-store works out of the box as a smart in-memory cache that targets high-demand records (See [Zeta distribution](#formulas)). The base value for this cache usually ranges from a few Milliseconds to a few Seconds. With each request for a given entity, it's TTL grows up to a certain limit.
 
+![micro-caching](http://i231.photobucket.com/albums/ee109/FeD135/micrcache.png)
+
 ---
 
 ## Formulas
@@ -81,6 +83,9 @@ Entity caching via Redis or memcache is a common solution to speed up applicatio
 ### Calculating the Zeta distribution
 
 In order to leverage [Micro-caching](#micro-caching) to it's fullest, the first step is understanding the distribution of traffic on your application.
+
+![The Sun (zipf's curve)](https://media.nngroup.com/media/editor/2012/11/21/zipf_curve_9607.gif)
+[https://www.nngroup.com/articles/zipf-curves-and-website-popularity/](https://www.nngroup.com/articles/zipf-curves-and-website-popularity/)
 
 For example, if you are running a blog, you would want to know which articles are being requested and at which frequency. This z-distribution, also referred to as Zipf's distribution, should tell you what percentage of traffic you can optimize with caching based on the x-axis. 
 
