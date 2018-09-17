@@ -85,6 +85,8 @@ Entity caching via Redis or memcache is a common solution to speed up applicatio
 In order to leverage [Micro-caching](#micro-caching) to it's fullest, the first step is understanding the distribution of traffic on your application.
 
 ![The Sun (zipf's curve)](https://media.nngroup.com/media/editor/2012/11/21/zipf_curve_9607.gif)
+
+
 [https://www.nngroup.com/articles/zipf-curves-and-website-popularity/](https://www.nngroup.com/articles/zipf-curves-and-website-popularity/)
 
 For example, if you are running a blog, you would want to know which articles are being requested and at which frequency. This z-distribution, also referred to as Zipf's distribution, should tell you what percentage of traffic you can optimize with caching based on the x-axis. 
