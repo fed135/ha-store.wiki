@@ -116,7 +116,7 @@ The configuration requires:
 
 > The number of interpolation points inside the growth curve.
 
-
+![curve](http://i231.photobucket.com/albums/ee109/FeD135/chart_curve.png)
 
 The main component is finding the base value, based on the optimal setting and while respecting a memory budget:
 For the optimal base (B) setting, take The N most common requests from a given zeta distribution Z for traffic over a minute. This should cover a desired percentage of total requests.
