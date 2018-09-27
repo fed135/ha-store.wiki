@@ -14,6 +14,7 @@
   - [Optimizing ha-store settings](#optimizing-ha-store-settings)
 - [**Samples**](#samples)
   - [Express+Mongo](#expressmongo)
+  - [Runkit](#runkit)
 - [**References**](#references)
   - [Micro-caching white paper]()
 
