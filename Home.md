@@ -37,7 +37,7 @@ It's goals are to
 
 Facebook's [dataloader](https://github.com/facebook/dataloader) is a close competitor, but it lacks a few key features.
 
-`dataloader`'s documentation suggests implementing a new instance on each request, only coalescing data queries within the scope of that request- with a batching frequency that runs on node's event-loop (nextTick). This approach fits their caching strategy, since they do not have micro-caching, they are forced to make their entire stores short-lived so that they do not cause memory concerns.
+`dataloader`'s documentation suggests implementing a new instance on each request, only coalescing data queries within the scope of that request- with a batching frequency that runs on Node's event-loop (nextTick). This approach fits their caching strategy, since they do not have micro-caching, they are forced to make their entire stores short-lived so that they do not cause memory concerns.
 
 `ha-store`, on the other end prefers global, permanent stores. This means that data query coalescing is application-wide, with the batching tick rate customizable- to allow users to really optimize roundtrips.
 
@@ -67,13 +67,13 @@ When combating frail network or glitches, the ability to retry queries can be a 
 
 ### Circuit-breaking
 
-Circuit breaking has many functions, it's main attribute is to detect data-source problems and prevent requests from being made to a degradated system. It acts as a safeguard for that system, allowing it to get back up unburdened by traffic, all the while speeding up the implementing application since it skips the costly operations of querying that data-source. 
+Circuit breaking has many functions, it's main attribute is to detect data-source problems and prevent requests from being made to a degraded system. It acts as a safeguard for that system, allowing it to get back up unburdened by traffic, all the while speeding up the implementing application since it skips the costly operations of querying that data-source. 
 
 ![Circuit-Breaking](http://i231.photobucket.com/albums/ee109/FeD135/circuitbreaker.png)
 
 ### Micro-caching
 
-Entity caching via Redis or memcache is a common solution to speed up applications that communicate to data-sources. Unfortunately, only a subset of the data is considered "hot" and queried often, the rest occupies space and, in the event that the information is not in the cache, a call is still required to the data-source. Not to mention the extra infrastructure concerns like cost, maintenance, etc. Micro-caching in HA-store works out of the box as a smart in-memory cache that targets high-demand records (See [Zeta distribution](#formulas)). The base value for this cache usually ranges from a few Milliseconds to a few Seconds. With each request for a given entity, it's TTL grows up to a certain limit.
+Entity caching via Redis or memcache is a common solution to speed up applications that communicate to data-sources. Unfortunately, only a subset of the data is considered "hot" and queried often, the rest occupies space and, in the event that the information is not in the cache, a call is still required to the data-source. Not to mention the extra infrastructure concerns like cost, maintenance, etc. Micro-caching in HA-store works out of the box as a smart in-memory cache that targets high-demand records (See [Zeta distribution](#formulas)). The base value for this cache usually ranges from a few Milliseconds to a few Seconds. With each request for a given entity, its TTL grows up to a certain limit.
 
 ![micro-caching](http://i231.photobucket.com/albums/ee109/FeD135/micrcache.png)
 
@@ -83,7 +83,7 @@ Entity caching via Redis or memcache is a common solution to speed up applicatio
 
 ### Calculating the Zeta distribution
 
-In order to leverage [Micro-caching](#micro-caching) to it's fullest, the first step is understanding the distribution of traffic on your application.
+In order to leverage [Micro-caching](#micro-caching) to its fullest, the first step is understanding the distribution of traffic on your application.
 
 ![The Sun (zipf's curve)](https://media.nngroup.com/media/editor/2012/11/21/zipf_curve_9607.gif)
 
