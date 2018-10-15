@@ -45,7 +45,7 @@ Facebook's [dataloader](https://github.com/facebook/dataloader) is a close compe
 
 ## Concepts
 
-Here'S a schema showing an application accepting requests and forwarding them to various services. Here are some optimization patterns HA-store implements to make that flow more efficient.
+The following diagrams represent an application which connects to a data-source. Each pattern explains how HA-store improves the requests from that application to the data-source.
 
 ### Coalescing
 
