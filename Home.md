@@ -2,7 +2,7 @@
 
 - [**Introduction**](#introduction)
   - [What is ha-store](#what-is-ha-store)
-  - [The competition](#the-competition)
+  - [Similar implementations](#similar-implementations)
 - [**Concepts**](#concepts)
   - [Coalescing](#coalescing)
   - [Batching](#batching)
@@ -28,13 +28,16 @@ It's goals are to
 - Provide an extensible interface to control traffic influx matching a classically distributed pattern.
 - Reduce the infrastructure-related costs of orchestration-type applications with smart caching.
 
-### The competition
+### Similar Implementations
 
 Facebook's [dataloader](https://github.com/facebook/dataloader) is a close competitor, but it lacks a few key features.
 
 `dataloader`'s documentation suggests implementing a new instance on each request, only coalescing data queries within the scope of that request- with a batching frequency that runs on Node's event-loop (nextTick). This approach fits their caching strategy, since they do not have caching, they are forced to make their entire stores short-lived so that they do not cause memory concerns.
 
 `ha-store`, on the other end prefers global, permanent stores. This means that data query coalescing is application-wide, with the batching tick rate customizable- to allow users to really optimize roundtrips.
+
+The [xfetch](https://lib.rs/crates/xfetch) Rust crate is what comes closest in terms of philosophy and features.
+They also link to scientific papers explaining the benefits of [Optimal Probabilistic Cache Stampede Prevention](http://www.vldb.org/pvldb/vol8/p886-vattani.pdf).
 
 ---
 
